@@ -7,10 +7,17 @@ const icons={
  package:`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="m8 20 24-12 24 12v27L32 59 8 47z"/><path d="m8 20 24 13 24-13M32 33v26M20 14l24 13M44 14 20 27"/></svg>`,
  tree:`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M29 56V37h7v19M32 8c-8 0-13 7-11 14-8 1-11 12-4 17 3 2 7 2 10 0 2 6 11 8 16 3 7 1 12-5 10-11 5-7 0-16-8-16-2-8-8-12-13-7z"/></svg>`,
  cards:`<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="12" width="29" height="40" rx="4" transform="rotate(-12 8 12)"/><rect x="27" y="7" width="29" height="40" rx="4"/><path d="M42 17c-5-6-12 1 0 11 12-10 5-17 0-11z"/><path d="M17 24h8m-4-4v8"/></svg>`,
- check:`<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="25"/><path d="m19 32 9 9 18-20"/></svg>`
+ check:`<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="25"/><path d="m19 32 9 9 18-20"/></svg>`,
+ chart:`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M9 53V11M9 53h47"/><rect x="17" y="33" width="8" height="20" rx="2"/><rect x="30" y="23" width="8" height="30" rx="2"/><rect x="43" y="12" width="8" height="41" rx="2"/><path d="m15 26 12-9 10 3 14-12"/></svg>`
 };
 const defaults=Array.isArray(window.PORTAL_APPS)?window.PORTAL_APPS:[];
 let apps=loadApps();
+// Bổ sung menu theo dõi công nợ và doanh số cho cả cấu hình mới và trình duyệt đã lưu menu cũ.
+const debtSalesMenu={name:"THEO DÕI CÔNG NỢ & DOANH SỐ",desc:"Theo dõi doanh số bán hàng, công nợ khách hàng và tiến độ thu hồi.",icon:"chart",tone:"green",appUrl:""};
+if(!apps.some(a=>String(a.name||"").trim().toUpperCase()==="THEO DÕI CÔNG NỢ & DOANH SỐ")){
+ apps.push({...debtSalesMenu});
+ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(apps));}catch(e){}
+}
 // Chuyển menu GAME cũ thành KIỂM TRA MỞ MỚI trên cả thiết bị đã lưu cấu hình V33.
 const outletMenu=apps.find(a=>String(a.name||"").trim().toUpperCase()==="GAME" || String(a.github||"").includes("tinh-diem-an-sang"));
 if(outletMenu){
@@ -44,7 +51,7 @@ function render(){
 const panel=document.getElementById("adminPanel");
 const rows=document.getElementById("editorRows");
 const note=document.getElementById("adminNote");
-const iconOptions=[["users","Nhân sự"],["handshake","Bắt tay"],["package","Hộp hàng"],["tree","Cây gia phả"],["cards","Bài / Game"],["check","Dấu kiểm"]];
+const iconOptions=[["users","Nhân sự"],["handshake","Bắt tay"],["package","Hộp hàng"],["tree","Cây gia phả"],["cards","Bài / Game"],["check","Dấu kiểm"],["chart","Biểu đồ công nợ / doanh số"]];
 const toneOptions=[["blue","Xanh dương"],["green","Xanh lá"],["gold","Vàng"],["red","Đỏ"],["purple","Tím"]];
 function selectOptions(options,value){return options.map(([v,label])=>`<option value="${v}" ${v===value?"selected":""}>${label}</option>`).join("");}
 function renderEditor(){

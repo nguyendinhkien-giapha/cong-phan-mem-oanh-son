@@ -395,3 +395,14 @@ html,body,button,input,select,textarea{font-family:"Be Vietnam Pro",Arial,Helvet
   .tile p{font-size:11px}
   .tile-action{font-size:10px}
 }
+
+/* V35: sáu ứng dụng hiển thị cân đối trên màn hình máy tính rộng */
+@media (min-width:1101px){.tiles{grid-template-columns:repeat(6,minmax(0,1fr));gap:13px}.tile{min-width:0}.tile h3{font-size:clamp(14px,1.12vw,17px)}}
+
+
+/* V36: hiển thị đủ 6 ứng dụng trên một hàng ở màn hình máy tính */
+@media screen and (min-width: 1101px) {
+  .tiles { display: grid !important; grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 13px !important; }
+  .tiles > .tile { grid-column: auto !important; min-width: 0; }
+  .tiles > .tile h3 { font-size: clamp(13px, 1.05vw, 16px); }
+}
