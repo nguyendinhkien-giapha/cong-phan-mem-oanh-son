@@ -13,25 +13,14 @@ const icons={
 const defaults=Array.isArray(window.PORTAL_APPS)?window.PORTAL_APPS:[];
 let apps=loadApps();
 // Bổ sung menu theo dõi công nợ và doanh số cho cả cấu hình mới và trình duyệt đã lưu menu cũ.
-const debtSalesMenu={name:"THEO DÕI CÔNG NỢ & DOANH SỐ",desc:"Theo dõi doanh số bán hàng, công nợ khách hàng và tiến độ thu hồi.",icon:"chart",tone:"green",appUrl:""};
+const debtSalesMenu={name:"THEO DÕI CÔNG NỢ & DOANH SỐ",desc:"Theo dõi doanh số bán hàng, công nợ khách hàng và tiến độ thu hồi.",icon:"chart",tone:"cyan",appUrl:""};
 if(!apps.some(a=>String(a.name||"").trim().toUpperCase()==="THEO DÕI CÔNG NỢ & DOANH SỐ")){
  apps.push({...debtSalesMenu});
- try{localStorage.setItem(STORAGE_KEY,JSON.stringify(apps));}catch(e){}
 }
-// Chuyển menu GAME cũ thành KIỂM TRA MỞ MỚI trên cả thiết bị đã lưu cấu hình V33.
-const outletMenu=apps.find(a=>String(a.name||"").trim().toUpperCase()==="GAME" || String(a.github||"").includes("tinh-diem-an-sang"));
-if(outletMenu){
- outletMenu.name="KIỂM TRA MỞ MỚI";
- outletMenu.desc="Kiểm tra điểm bán mở mới và trưng bày.";
- outletMenu.icon="check";
- outletMenu.tone="purple";
- outletMenu.appUrl="https://nguyendinhkien-giapha.github.io/check-diem-mo-moi/";
- delete outletMenu.github;
- try{localStorage.setItem(STORAGE_KEY,JSON.stringify(apps));}catch(e){}
-}
-// Tự điền link ORDER HABECO nếu trình duyệt đã lưu cấu hình cũ còn để trống.
-const orderMenu=apps.find(a=>String(a.name||"").trim().toUpperCase()==="ORDER HABECO");
-if(orderMenu&&!orderMenu.appUrl)orderMenu.appUrl="https://nguyendinhkien-giapha.github.io/he-thong-dat-hang-habeco/?utm_source=chatgpt.com";
+// Luôn kết nối menu công nợ/doanh số tới phần mềm được đóng gói cùng cổng,
+// kể cả khi trình duyệt đang giữ cấu hình menu cũ có đường dẫn để trống.
+const debtSalesApp=apps.find(a=>String(a.name||"").trim().toUpperCase()==="THEO DÕI CÔNG NỢ & DOANH SỐ");
+if(debtSalesApp)debtSalesApp.appUrl="./sales-tracker/index.html";
 function loadApps(){
  try{const saved=localStorage.getItem(STORAGE_KEY);if(saved){const parsed=JSON.parse(saved);if(Array.isArray(parsed))return parsed;}}catch(e){}
  return defaults.map(a=>({...a}));
@@ -52,7 +41,7 @@ const panel=document.getElementById("adminPanel");
 const rows=document.getElementById("editorRows");
 const note=document.getElementById("adminNote");
 const iconOptions=[["users","Nhân sự"],["handshake","Bắt tay"],["package","Hộp hàng"],["tree","Cây gia phả"],["cards","Bài / Game"],["check","Dấu kiểm"],["chart","Biểu đồ công nợ / doanh số"]];
-const toneOptions=[["blue","Xanh dương"],["green","Xanh lá"],["gold","Vàng"],["red","Đỏ"],["purple","Tím"]];
+const toneOptions=[["blue","Xanh dương"],["green","Xanh lá"],["gold","Vàng"],["red","Đỏ"],["purple","Tím"],["cyan","Xanh ngọc"]];
 function selectOptions(options,value){return options.map(([v,label])=>`<option value="${v}" ${v===value?"selected":""}>${label}</option>`).join("");}
 function renderEditor(){
  rows.innerHTML=apps.map((a,i)=>`

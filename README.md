@@ -6,3 +6,7 @@
 - Giữ nguyên giao diện và các ứng dụng của bộ V31.
 
 Triển khai: tải toàn bộ nội dung trong ZIP lên thư mục gốc của repository GitHub Pages.
+
+
+## Tích hợp theo dõi doanh số & công nợ
+Menu “THEO DÕI CÔNG NỢ & DOANH SỐ” mở phần mềm OANH SƠN SALES TRACKER được đóng gói tại `sales-tracker/index.html`. Giữ nguyên thư mục `sales-tracker` khi triển khai cổng thông tin.
