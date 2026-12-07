@@ -20,7 +20,7 @@ if(!apps.some(a=>String(a.name||"").trim().toUpperCase()==="THEO DÕI CÔNG NỢ
 // Luôn kết nối menu công nợ/doanh số tới phần mềm được đóng gói cùng cổng,
 // kể cả khi trình duyệt đang giữ cấu hình menu cũ có đường dẫn để trống.
 const debtSalesApp=apps.find(a=>String(a.name||"").trim().toUpperCase()==="THEO DÕI CÔNG NỢ & DOANH SỐ");
-if(debtSalesApp)debtSalesApp.appUrl="./sales-tracker/index.html";
+if(debtSalesApp)debtSalesApp.appUrl="./sales-tracker.html";
 function loadApps(){
  try{const saved=localStorage.getItem(STORAGE_KEY);if(saved){const parsed=JSON.parse(saved);if(Array.isArray(parsed))return parsed;}}catch(e){}
  return defaults.map(a=>({...a}));
